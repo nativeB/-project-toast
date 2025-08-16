@@ -1,4 +1,5 @@
 import React from "react";
+import { useEscapeKey } from "../../hooks";
 
 const ToastContext = React.createContext();
 
@@ -22,20 +23,7 @@ function ToastProvider({ children }) {
     setToasts([]);
   }, []);
 
-  // Add escape key handler
-  React.useEffect(() => {
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") {
-        dismissAllToasts();
-      }
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [dismissAllToasts]);
+  useEscapeKey(dismissAllToasts);
 
   const value = React.useMemo(
     () => ({
