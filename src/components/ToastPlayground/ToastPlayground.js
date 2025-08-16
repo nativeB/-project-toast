@@ -2,6 +2,7 @@ import React from "react";
 
 import Button from "../Button";
 import ToastShelf from "../ToastShelf";
+import { useToasts } from "../ToastProvider";
 
 import styles from "./ToastPlayground.module.css";
 
@@ -10,7 +11,7 @@ const VARIANT_OPTIONS = ["notice", "warning", "success", "error"];
 function ToastPlayground() {
   const [message, setMessage] = React.useState("");
   const [variant, setVariant] = React.useState("notice");
-  const [toasts, setToasts] = React.useState([]);
+  const { createToast } = useToasts();
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -19,19 +20,9 @@ function ToastPlayground() {
       return;
     }
 
-    const newToast = {
-      id: crypto.randomUUID(),
-      message,
-      variant,
-    };
-
-    setToasts([...toasts, newToast]);
+    createToast(message, variant);
     setMessage("");
     setVariant("notice");
-  };
-
-  const handleDismissToast = (id) => {
-    setToasts(toasts.filter((toast) => toast.id !== id));
   };
 
   return (
@@ -41,7 +32,7 @@ function ToastPlayground() {
         <h1>Toast Playground</h1>
       </header>
 
-      <ToastShelf toasts={toasts} onDismiss={handleDismissToast} />
+      <ToastShelf />
 
       <form onSubmit={handleSubmit} className={styles.controlsWrapper}>
         <div className={styles.row}>
